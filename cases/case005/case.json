@@ -1,0 +1,57 @@
+{
+  "id": "case005",
+  "version": "1.0.0",
+  "title": "Bản Nhạc Không Người Chơi",
+  "aiMetadata": {
+    "theme": "locked concert hall",
+    "tone": "melancholic noir",
+    "twist": "a recorded performance and remote piano mechanism create a false alibi",
+    "difficulty": "medium",
+    "constraints": [
+      "single culprit",
+      "mechanism must be physically reproducible",
+      "digital evidence needs physical corroboration"
+    ]
+  },
+  "rules": [
+    {
+      "id": "open-stage-crawlspace",
+      "when": [
+        { "op": "HAS_ALL_EVIDENCE", "evidenceIds": ["ev-03", "ev-08", "ev-12"] }
+      ],
+      "then": [
+        { "type": "UNLOCK_LOCATION", "locationId": "stage-crawlspace" }
+      ],
+      "once": true
+    },
+    {
+      "id": "reconstruct-performance",
+      "when": [
+        { "op": "HAS_ALL_EVIDENCE", "evidenceIds": ["ev-06", "ev-15"] }
+      ],
+      "then": [
+        { "type": "TRIGGER_EVENT", "eventId": "performance-reconstruction" },
+        { "type": "SET_FLAG", "key": "provedPlayback", "value": true }
+      ],
+      "once": true
+    }
+  ],
+  "endings": [
+    {
+      "id": "good",
+      "priority": 20,
+      "conditions": [
+        { "op": "FLAG_EQUALS", "key": "accused", "value": "duy" },
+        { "op": "FLAG_EQUALS", "key": "provedPlayback", "value": true }
+      ]
+    },
+    {
+      "id": "neutral",
+      "priority": 10,
+      "conditions": [
+        { "op": "FLAG_EQUALS", "key": "provedPlayback", "value": true }
+      ]
+    },
+    { "id": "bad", "priority": 1, "conditions": [] }
+  ]
+}

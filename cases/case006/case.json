@@ -1,0 +1,69 @@
+{
+  "id": "case006",
+  "version": "1.0.0",
+  "title": "Hải Đăng Tắt Lúc Bình Minh",
+  "aiMetadata": {
+    "theme": "isolated storm lighthouse",
+    "tone": "survival maritime noir",
+    "twist": "one mechanical timer coordinates blackout, false SOS and smuggling beacon",
+    "difficulty": "hard",
+    "constraints": [
+      "single mastermind",
+      "all timing must remain tide-consistent",
+      "secret ending requires optional rescue chain",
+      "no clue may depend on specialist knowledge without an in-case explanation"
+    ]
+  },
+  "rules": [
+    {
+      "id": "open-sea-cave",
+      "when": [
+        { "op": "HAS_ALL_EVIDENCE", "evidenceIds": ["ev-07", "ev-11", "ev-13"] }
+      ],
+      "then": [
+        { "type": "UNLOCK_LOCATION", "locationId": "north-sea-cave" }
+      ],
+      "once": true
+    },
+    {
+      "id": "rebuild-signal-chain",
+      "when": [
+        { "op": "HAS_ALL_EVIDENCE", "evidenceIds": ["ev-02", "ev-06", "ev-15"] }
+      ],
+      "then": [
+        { "type": "TRIGGER_EVENT", "eventId": "signal-chain-reconstruction" },
+        { "type": "SET_FLAG", "key": "provedSignalChain", "value": true }
+      ],
+      "once": true
+    },
+    {
+      "id": "rescue-survivor",
+      "when": [
+        { "op": "HAS_ALL_EVIDENCE", "evidenceIds": ["ev-05", "ev-12"] }
+      ],
+      "then": [
+        { "type": "SET_FLAG", "key": "rescuedSurvivor", "value": true }
+      ],
+      "once": true
+    }
+  ],
+  "endings": [
+    {
+      "id": "secret",
+      "priority": 30,
+      "conditions": [
+        { "op": "FLAG_EQUALS", "key": "accused", "value": "han" },
+        { "op": "FLAG_EQUALS", "key": "rescuedSurvivor", "value": true }
+      ]
+    },
+    {
+      "id": "good",
+      "priority": 20,
+      "conditions": [
+        { "op": "FLAG_EQUALS", "key": "accused", "value": "han" },
+        { "op": "FLAG_EQUALS", "key": "provedSignalChain", "value": true }
+      ]
+    },
+    { "id": "bad", "priority": 1, "conditions": [] }
+  ]
+}

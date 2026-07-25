@@ -1,0 +1,208 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Difficulty {
+  EASY
+  MEDIUM
+  HARD
+  EXPERT
+}
+
+enum GameStatus {
+  ACTIVE
+  COMPLETED
+  ABANDONED
+}
+
+enum EndingType {
+  GOOD
+  BAD
+  NEUTRAL
+  SECRET
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String?       @unique
+  displayName  String?
+  isGuest      Boolean       @default(true)
+  passwordHash String?
+  games        GameSession[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Case {
+  id            String          @id
+  title         String
+  description   String
+  difficulty    Difficulty
+  estimatedTime Int
+  playerCount   Int             @default(1)
+  tags          String[]
+  author        String
+  version       String
+  status        String          @default("PUBLISHED")
+  theme         String?
+  tone          String?
+  twist         String?
+  aiConstraints Json?
+  story         Story?
+  characters    Character[]
+  locations     Location[]
+  timeline      TimelineEvent[]
+  evidence      Evidence[]
+  dialogues     Dialogue[]
+  objectives    Objective[]
+  rules         LogicRule[]
+  events        CaseEvent[]
+  endings       Ending[]
+  games         GameSession[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+}
+
+model Story {
+  id         String @id @default(cuid())
+  caseId     String @unique
+  case       Case   @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  intro      String
+  background String
+  crime      String
+  goal       String
+}
+
+model Character {
+  id           String          @id
+  name         String
+  age          Int
+  occupation   String
+  personality  String
+  relationship String
+  secret       String
+  knowledge    Json
+  schedule     Json
+  portrait     String?
+  isMurderer   Boolean         @default(false)
+  caseId       String
+  case         Case            @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  evidence     Evidence[]      @relation("EvidenceCharacters")
+  dialogues    Dialogue[]
+  timeline     TimelineEvent[]
+}
+
+model Location {
+  id                   String          @id
+  name                 String
+  description          String
+  connectedLocationIds String[]
+  locked               Boolean         @default(false)
+  unlockCondition      Json?
+  caseId               String
+  case                 Case            @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  evidence             Evidence[]
+  timeline             TimelineEvent[]
+}
+
+model TimelineEvent {
+  id         String     @id @default(cuid())
+  time       String
+  actorName  String
+  action     String
+  caseId     String
+  case       Case       @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  actorId    String?
+  actor      Character? @relation(fields: [actorId], references: [id])
+  locationId String?
+  location   Location?  @relation(fields: [locationId], references: [id])
+  evidence   Evidence[] @relation("EvidenceEvents")
+}
+
+model Evidence {
+  id                String          @id
+  title             String
+  type              String
+  description       String
+  importance        String
+  hidden            Boolean         @default(true)
+  unlockCondition   Json?
+  isFake            Boolean         @default(false)
+  caseId            String
+  case              Case            @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  locationId        String?
+  location          Location?       @relation(fields: [locationId], references: [id])
+  relatedCharacters Character[]     @relation("EvidenceCharacters")
+  relatedEvents     TimelineEvent[] @relation("EvidenceEvents")
+}
+
+model Dialogue {
+  id        String    @id @default(cuid())
+  question  String
+  answer    String
+  condition Json?
+  caseId    String
+  case      Case      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  npcId     String
+  npc       Character @relation(fields: [npcId], references: [id])
+}
+
+model Objective {
+  id                 String @id @default(cuid())
+  title              String
+  completedCondition Json
+  reward             Json?
+  caseId             String
+  case               Case   @relation(fields: [caseId], references: [id], onDelete: Cascade)
+}
+
+model LogicRule {
+  id       String  @id
+  when     Json
+  then     Json
+  priority Int     @default(0)
+  once     Boolean @default(true)
+  caseId   String
+  case     Case    @relation(fields: [caseId], references: [id], onDelete: Cascade)
+}
+
+model CaseEvent {
+  id      String @id
+  trigger Json
+  action  Json
+  caseId  String
+  case    Case   @relation(fields: [caseId], references: [id], onDelete: Cascade)
+}
+
+model Ending {
+  id            String     @id
+  title         String
+  type          EndingType
+  conditions    Json
+  description   String
+  scoreModifier Int        @default(0)
+  caseId        String
+  case          Case       @relation(fields: [caseId], references: [id], onDelete: Cascade)
+}
+
+model GameSession {
+  id          String     @id @default(cuid())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  caseId      String
+  case        Case       @relation(fields: [caseId], references: [id])
+  status      GameStatus @default(ACTIVE)
+  state       Json
+  score       Int        @default(0)
+  endingId    String?
+  startedAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  completedAt DateTime?
+
+  @@index([userId, status])
+}
