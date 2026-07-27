@@ -1,1 +1,700 @@
-{"id":"case003","version":"1.0.0","title":"Phòng 404","aiMetadata":{"theme":"impossible hotel room","tone":"tech-noir","twist":"erased floor plan","difficulty":"hard","constraints":["single murderer"]},"rules":[{"id":"reveal-room","when":[{"op":"HAS_ALL_EVIDENCE","evidenceIds":["ev-10","ev-11","ev-12"]}],"then":[{"type":"UNLOCK_LOCATION","locationId":"room-404"},{"type":"TRIGGER_EVENT","eventId":"call-replay"}],"once":true}],"endings":[{"id":"good","priority":20,"conditions":[{"op":"FLAG_EQUALS","key":"accused","value":"son"}]},{"id":"neutral","priority":10,"conditions":[{"op":"FLAG_EQUALS","key":"foundRoom","value":true}]},{"id":"bad","priority":1,"conditions":[]}]}
+{
+  "schemaVersion": "2.0",
+  "id": "case003",
+  "code": "CV-003",
+  "version": "1.0.0",
+  "status": "PUBLISHED",
+  "title": "Phòng 404",
+  "description": "Khách sạn nói căn phòng không tồn tại. Một cuộc gọi từ đó vừa được ghi nhận.",
+  "difficulty": "HARD",
+  "estimatedTime": 90,
+  "playerCount": 1,
+  "tags": [
+    "Công nghệ",
+    "Kiến trúc",
+    "Đánh lạc hướng"
+  ],
+  "author": "CaseVerse Studio",
+  "theme": "Khách sạn Meridian",
+  "murdererId": "son",
+  "story": {
+    "intro": "Lễ tân nhận cuộc gọi cầu cứu từ phòng 404. Nhưng khách sạn không có tầng bốn và sơ đồ tòa nhà không ghi nhận căn phòng nào mang số đó.",
+    "crime": "Nguồn cuộc gọi tồn tại ở nơi không tồn tại.",
+    "goal": "Tìm căn phòng ẩn, giải mã hệ thống tổng đài và xác định người kiểm soát lối vào.",
+    "background": "Vụ án diễn ra tại Khách sạn Meridian. Tất cả thông tin cần thiết để suy luận đều nằm trong hồ sơ."
+  },
+  "characters": [
+    {
+      "id": "mai",
+      "name": "Mai Anh",
+      "age": 34,
+      "occupation": "Trợ lý riêng",
+      "relationship": "Người cuối cùng được xác nhận đã gặp nạn nhân.",
+      "personality": "Điềm tĩnh, quan sát kỹ và ít bộc lộ cảm xúc.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [
+        {
+          "time": "23:12",
+          "location": "Phòng làm việc",
+          "action": "Mang tài liệu và trà vào phòng."
+        }
+      ],
+      "portrait": null,
+      "isMurderer": false
+    },
+    {
+      "id": "khang",
+      "name": "Lê Minh Khang",
+      "age": 46,
+      "occupation": "Đối tác kinh doanh",
+      "relationship": "Có tranh chấp tài chính kéo dài với nạn nhân.",
+      "personality": "Cởi mở nhưng phản ứng phòng thủ khi bị hỏi về timeline.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [
+        {
+          "time": "23:38",
+          "location": "Hành lang đông",
+          "action": "Khai rằng đã rời tòa nhà qua cửa chính."
+        }
+      ],
+      "portrait": null,
+      "isMurderer": false
+    },
+    {
+      "id": "son",
+      "name": "Trần Hoàng Sơn",
+      "age": 29,
+      "occupation": "Kỹ thuật viên",
+      "relationship": "Phụ trách hệ thống khóa và camera.",
+      "personality": "Điềm tĩnh, quan sát kỹ và ít bộc lộ cảm xúc.",
+      "secret": "Che giấu vai trò trong vụ án và tìm cách bảo vệ alibi.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": true
+    },
+    {
+      "id": "lan",
+      "name": "Vũ Thu Lan",
+      "age": 41,
+      "occupation": "Nhà báo",
+      "relationship": "Theo đuổi một cuộc điều tra liên quan nạn nhân.",
+      "personality": "Cởi mở nhưng phản ứng phòng thủ khi bị hỏi về timeline.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": false
+    },
+    {
+      "id": "phuc",
+      "name": "Nguyễn Gia Phúc",
+      "age": 52,
+      "occupation": "Bảo vệ trưởng",
+      "relationship": "Khai rằng không rời vị trí trong đêm xảy ra án.",
+      "personality": "Điềm tĩnh, quan sát kỹ và ít bộc lộ cảm xúc.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": false
+    }
+  ],
+  "locations": [
+    {
+      "id": "case003-loc-1-hanh-lang-ky-thuat",
+      "name": "Hành lang kỹ thuật",
+      "description": "Một vách tường mới sơn che đi sơ đồ cũ.",
+      "connectedLocationIds": [
+        "case003-loc-2-phong-tong-dai",
+        "case003-loc-3-khoang-thang-may"
+      ],
+      "locked": false,
+      "unlockCondition": null
+    },
+    {
+      "id": "case003-loc-2-phong-tong-dai",
+      "name": "Phòng tổng đài",
+      "description": "Log cuộc gọi đã bị chỉnh sửa.",
+      "connectedLocationIds": [
+        "case003-loc-1-hanh-lang-ky-thuat",
+        "case003-loc-3-khoang-thang-may"
+      ],
+      "locked": true,
+      "unlockCondition": {
+        "op": "HAS_ALL_EVIDENCE",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03"
+        ]
+      }
+    },
+    {
+      "id": "case003-loc-3-khoang-thang-may",
+      "name": "Khoang thang máy",
+      "description": "Cần thẻ kỹ thuật để truy cập.",
+      "connectedLocationIds": [
+        "case003-loc-1-hanh-lang-ky-thuat",
+        "case003-loc-2-phong-tong-dai"
+      ],
+      "locked": true,
+      "unlockCondition": {
+        "op": "HAS_ALL_EVIDENCE",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03",
+          "ev-04"
+        ]
+      }
+    },
+    {
+      "id": "case003-loc-4-room-404",
+      "name": "Room 404",
+      "description": "Khu vực chỉ mở khi người chơi hoàn thành điều kiện điều tra tương ứng.",
+      "connectedLocationIds": [
+        "case003-loc-1-hanh-lang-ky-thuat",
+        "case003-loc-2-phong-tong-dai"
+      ],
+      "locked": true,
+      "unlockCondition": {
+        "op": "HAS_ALL_EVIDENCE",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03",
+          "ev-04",
+          "ev-05"
+        ]
+      }
+    },
+    {
+      "id": "room-404",
+      "name": "Room 404",
+      "description": "Khu vực chỉ mở khi người chơi hoàn thành điều kiện điều tra tương ứng.",
+      "connectedLocationIds": [
+        "case003-loc-1-hanh-lang-ky-thuat",
+        "case003-loc-2-phong-tong-dai"
+      ],
+      "locked": true,
+      "unlockCondition": null
+    }
+  ],
+  "timeline": [
+    {
+      "id": "case003-time-1",
+      "time": "22:40",
+      "actor": "Nạn nhân",
+      "action": "Trở về phòng làm việc sau buổi họp.",
+      "location": "Sảnh chính"
+    },
+    {
+      "id": "case003-time-2",
+      "time": "23:12",
+      "actor": "Mai Anh",
+      "action": "Mang tài liệu và trà vào phòng.",
+      "location": "Phòng làm việc"
+    },
+    {
+      "id": "case003-time-3",
+      "time": "23:38",
+      "actor": "Lê Minh Khang",
+      "action": "Khai rằng đã rời tòa nhà qua cửa chính.",
+      "location": "Hành lang đông"
+    },
+    {
+      "id": "case003-time-4",
+      "time": "00:00",
+      "actor": "Nhân chứng",
+      "action": "Nghe một tiếng chuông vang lên trong mưa.",
+      "location": "Sân trong"
+    },
+    {
+      "id": "case003-time-5",
+      "time": "00:07",
+      "actor": "Bảo vệ",
+      "action": "Phát hiện cửa khóa và báo động.",
+      "location": "Phòng làm việc"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-01",
+      "title": "Chiếc đồng hồ ngừng chạy",
+      "type": "Vật thể",
+      "location": "Hiện trường",
+      "description": "Kim đồng hồ dừng chính xác ở 00:07.",
+      "detail": "Cơ cấu bên trong có dấu can thiệp. Phòng 404 không phải tai nạn.",
+      "importance": "then chốt",
+      "hidden": false,
+      "unlockCondition": null,
+      "relatedCharacterIds": [
+        "son"
+      ],
+      "relatedEventIds": [
+        "case003-time-1"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-02",
+      "title": "Mảnh giấy bị xé",
+      "type": "Tài liệu",
+      "location": "Bàn làm việc",
+      "description": "Một nửa lời nhắn viết bằng mực xanh.",
+      "detail": "Nét bút run ở ba ký tự cuối; giấy thuộc cuốn sổ không có tại hiện trường.",
+      "importance": "quan trọng",
+      "hidden": false,
+      "unlockCondition": null,
+      "relatedCharacterIds": [
+        "khang"
+      ],
+      "relatedEventIds": [
+        "case003-time-2"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-03",
+      "title": "Dấu giày ướt",
+      "type": "Dấu vết",
+      "location": "Lối vào",
+      "description": "Vết bùn cỡ 42 hướng vào nhưng không đi ra.",
+      "detail": "Mẫu đất có cát sông, không trùng với đất trong khuôn viên.",
+      "importance": "quan trọng",
+      "hidden": false,
+      "unlockCondition": null,
+      "relatedCharacterIds": [
+        "son"
+      ],
+      "relatedEventIds": [
+        "case003-time-3"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-04",
+      "title": "Vết xước bánh răng",
+      "type": "Vi thể",
+      "location": "Đồng hồ",
+      "description": "Một bánh răng bị khóa bằng sợi thép mảnh.",
+      "detail": "Đồng hồ bị dàn dựng để tạo mốc thời gian giả.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-01"
+      },
+      "relatedCharacterIds": [
+        "son"
+      ],
+      "relatedEventIds": [
+        "case003-time-4"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-05",
+      "title": "Cốc trà còn ấm",
+      "type": "Sinh học",
+      "location": "Bàn làm việc",
+      "description": "Hai dấu môi trên cùng một chiếc cốc.",
+      "detail": "Nạn nhân đã tiếp một người quen không lâu trước khi chết.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-02"
+      },
+      "relatedCharacterIds": [
+        "phuc"
+      ],
+      "relatedEventIds": [
+        "case003-time-5"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-06",
+      "title": "Chốt cửa cong",
+      "type": "Cơ khí",
+      "location": "Cửa sổ",
+      "description": "Chốt bị kéo từ ngoài bằng dây cước.",
+      "detail": "Căn phòng khóa kín chỉ là một màn dàn dựng.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-03"
+      },
+      "relatedCharacterIds": [
+        "mai"
+      ],
+      "relatedEventIds": [
+        "case003-time-1"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-07",
+      "title": "Sợi len đỏ",
+      "type": "Sợi vải",
+      "location": "Bậu cửa",
+      "description": "Sợi len mắc trong khe gỗ.",
+      "detail": "Trùng màu với khăn quàng xuất hiện trong camera.",
+      "importance": "bổ trợ",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-04"
+      },
+      "relatedCharacterIds": [
+        "son"
+      ],
+      "relatedEventIds": [
+        "case003-time-2"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-08",
+      "title": "Hóa đơn taxi",
+      "type": "Tài liệu",
+      "location": "Túi áo",
+      "description": "Chuyến đi kết thúc lúc 23:31.",
+      "detail": "Địa chỉ đón khách không khớp lời khai.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-05"
+      },
+      "relatedCharacterIds": [
+        "son"
+      ],
+      "relatedEventIds": [
+        "case003-time-3"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-09",
+      "title": "Bản ghi âm nhiễu",
+      "type": "Kỹ thuật số",
+      "location": "Điện thoại",
+      "description": "17 giây âm thanh trước nửa đêm.",
+      "detail": "Có tiếng còi tàu ở nền, giúp xác định vị trí người gọi.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-06"
+      },
+      "relatedCharacterIds": [
+        "lan"
+      ],
+      "relatedEventIds": [
+        "case003-time-4"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-10",
+      "title": "Chìa khóa sao chép",
+      "type": "Vật thể",
+      "location": "Tủ hồ sơ",
+      "description": "Chìa khóa đồng mới được mài.",
+      "detail": "Mở được cửa phụ mà chỉ ba nhân viên biết.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-07"
+      },
+      "relatedCharacterIds": [
+        "son"
+      ],
+      "relatedEventIds": [
+        "case003-time-5"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-11",
+      "title": "Bụi phấn trắng",
+      "type": "Hóa học",
+      "location": "Tay áo",
+      "description": "Hạt khoáng bám ở cổ tay nạn nhân.",
+      "detail": "Đến từ vách tường đang sửa ở hành lang phía đông.",
+      "importance": "bổ trợ",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-08"
+      },
+      "relatedCharacterIds": [
+        "mai"
+      ],
+      "relatedEventIds": [
+        "case003-time-1"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-12",
+      "title": "Email đã xóa",
+      "type": "Kỹ thuật số",
+      "location": "Máy tính",
+      "description": "Một thư nháp được khôi phục từ bộ nhớ tạm.",
+      "detail": "Nạn nhân định công bố sai phạm tài chính vào sáng hôm sau.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-09"
+      },
+      "relatedCharacterIds": [
+        "khang"
+      ],
+      "relatedEventIds": [
+        "case003-time-2"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-13",
+      "title": "Nút áo bạc",
+      "type": "Vật thể",
+      "location": "Gầm bàn",
+      "description": "Nút áo khắc chữ M bị giẫm méo.",
+      "detail": "Không thuộc trang phục của nạn nhân.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-10"
+      },
+      "relatedCharacterIds": [
+        "son"
+      ],
+      "relatedEventIds": [
+        "case003-time-3"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-14",
+      "title": "Vết mực xanh",
+      "type": "Dấu vết",
+      "location": "Ngón tay",
+      "description": "Mực chưa khô bám ở ngón trỏ.",
+      "detail": "Cùng loại mực với lời nhắn bị xé.",
+      "importance": "bổ trợ",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-11"
+      },
+      "relatedCharacterIds": [
+        "lan"
+      ],
+      "relatedEventIds": [
+        "case003-time-4"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-15",
+      "title": "Lịch hẹn bí mật",
+      "type": "Tài liệu",
+      "location": "Ngăn kéo",
+      "description": "Ký hiệu M được ghi tại 23:45.",
+      "detail": "Cuộc gặp được lên lịch bằng mật danh chỉ hung thủ hiểu.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-12"
+      },
+      "relatedCharacterIds": [
+        "phuc"
+      ],
+      "relatedEventIds": [
+        "case003-time-5"
+      ],
+      "isFake": false
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "case003-dialogue-mai",
+      "npcId": "mai",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Người cuối cùng được xác nhận đã gặp nạn nhân.",
+      "condition": null
+    },
+    {
+      "id": "case003-dialogue-khang",
+      "npcId": "khang",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Có tranh chấp tài chính kéo dài với nạn nhân.",
+      "condition": null
+    },
+    {
+      "id": "case003-dialogue-son",
+      "npcId": "son",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Tôi đã khai tất cả những gì mình nhớ.",
+      "condition": null
+    },
+    {
+      "id": "case003-dialogue-lan",
+      "npcId": "lan",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Theo đuổi một cuộc điều tra liên quan nạn nhân.",
+      "condition": null
+    },
+    {
+      "id": "case003-dialogue-phuc",
+      "npcId": "phuc",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Khai rằng không rời vị trí trong đêm xảy ra án.",
+      "condition": null
+    }
+  ],
+  "objectives": [
+    {
+      "id": "case003-objective-solve",
+      "title": "Xác định hung thủ và chứng minh thủ pháp",
+      "completedCondition": {
+        "op": "FLAG_EQUALS",
+        "key": "accused",
+        "value": "son"
+      },
+      "reward": {
+        "score": 500
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "reveal-room",
+      "when": [
+        {
+          "op": "HAS_ALL_EVIDENCE",
+          "evidenceIds": [
+            "ev-10",
+            "ev-11",
+            "ev-12"
+          ]
+        }
+      ],
+      "then": [
+        {
+          "type": "UNLOCK_LOCATION",
+          "locationId": "room-404"
+        },
+        {
+          "type": "TRIGGER_EVENT",
+          "eventId": "call-replay"
+        }
+      ],
+      "once": true,
+      "priority": 0
+    }
+  ],
+  "events": [
+    {
+      "id": "call-replay",
+      "trigger": [],
+      "actions": [
+        {
+          "type": "SET_FLAG",
+          "key": "event:call-replay",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "good",
+      "type": "good",
+      "title": "Căn phòng bị xóa",
+      "description": "Bạn chứng minh Sơn dùng hệ thống kỹ thuật để tạo nên một nơi vô hình.",
+      "priority": 20,
+      "conditions": [
+        {
+          "op": "FLAG_EQUALS",
+          "key": "accused",
+          "value": "son"
+        },
+        {
+          "op": "HAS_ALL_EVIDENCE",
+          "evidenceIds": [
+            "ev-01",
+            "ev-02",
+            "ev-03",
+            "ev-04",
+            "ev-05",
+            "ev-06",
+            "ev-07",
+            "ev-08"
+          ]
+        }
+      ],
+      "scoreModifier": 500
+    },
+    {
+      "id": "bad",
+      "type": "bad",
+      "title": "Lỗi không tìm thấy",
+      "description": "Hồ sơ bị ghi nhận là báo động giả. Căn phòng lại biến mất.",
+      "priority": 1,
+      "conditions": [],
+      "scoreModifier": 0
+    },
+    {
+      "id": "neutral",
+      "type": "neutral",
+      "title": "404",
+      "description": "Bạn tìm thấy căn phòng nhưng không đủ chứng cứ để giữ nghi phạm.",
+      "priority": 10,
+      "conditions": [
+        {
+          "op": "FLAG_EQUALS",
+          "key": "foundRoom",
+          "value": true
+        }
+      ],
+      "scoreModifier": 0
+    }
+  ],
+  "aiMetadata": {
+    "theme": "impossible hotel room",
+    "tone": "tech-noir",
+    "twist": "erased floor plan",
+    "difficulty": "hard",
+    "constraints": [
+      "single murderer"
+    ]
+  }
+}

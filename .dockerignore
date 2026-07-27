@@ -1,0 +1,11 @@
+.git
+.github
+.next
+.wrangler
+dist
+node_modules
+apps/api/dist
+apps/api/node_modules
+coverage
+*.log
+.DS_Store

@@ -1,7 +1,740 @@
 {
+  "schemaVersion": "2.0",
   "id": "case006",
+  "code": "CV-006",
   "version": "1.0.0",
+  "status": "PUBLISHED",
   "title": "Hải Đăng Tắt Lúc Bình Minh",
+  "description": "Đèn biển tắt giữa bão, một tàu hàng mất tích và tín hiệu SOS phát ra từ hòn đảo không người.",
+  "difficulty": "HARD",
+  "estimatedTime": 100,
+  "playerCount": 1,
+  "tags": [
+    "Sinh tồn",
+    "Hàng hải",
+    "Âm mưu"
+  ],
+  "author": "CaseVerse Studio",
+  "theme": "Đảo hải đăng cô lập",
+  "murdererId": "han",
+  "story": {
+    "intro": "Rạng sáng, hải đăng Mắt Bão tắt lần đầu sau bốn mươi năm. Một tàu hàng lệch khỏi luồng an toàn, trưởng trạm biến mất và máy vô tuyến liên tục phát SOS từ phía bắc hòn đảo.",
+    "crime": "Ba sự cố được đồng bộ trong bão để biến một vụ sát hại thành tai nạn hàng hải.",
+    "goal": "Khôi phục chuỗi tín hiệu, tìm cơ chế ngắt đèn và chứng minh ai đã dẫn con tàu vào bãi đá.",
+    "background": "Vụ án diễn ra tại Đảo hải đăng cô lập. Tất cả thông tin cần thiết để suy luận đều nằm trong hồ sơ."
+  },
+  "characters": [
+    {
+      "id": "han",
+      "name": "Bùi Thanh Hân",
+      "age": 35,
+      "occupation": "Kỹ sư máy",
+      "relationship": "Phụ trách máy phát điện và đổi ca với trưởng trạm.",
+      "personality": "Điềm tĩnh, quan sát kỹ và ít bộc lộ cảm xúc.",
+      "secret": "Che giấu vai trò trong vụ án và tìm cách bảo vệ alibi.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [
+        {
+          "time": "03:05",
+          "location": "Phòng máy",
+          "action": "Nhận ca trực sớm nhưng không ký sổ."
+        }
+      ],
+      "portrait": null,
+      "isMurderer": true
+    },
+    {
+      "id": "nam",
+      "name": "Phạm Đức Nam",
+      "age": 48,
+      "occupation": "Thuyền trưởng cứu hộ",
+      "relationship": "Nhận tín hiệu đầu tiên nhưng đến sai tọa độ.",
+      "personality": "Cởi mở nhưng phản ứng phòng thủ khi bị hỏi về timeline.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": false
+    },
+    {
+      "id": "yen",
+      "name": "Hoàng Hải Yến",
+      "age": 32,
+      "occupation": "Nhân viên khí tượng",
+      "relationship": "Lập bản tin hướng gió trong đêm xảy ra sự cố.",
+      "personality": "Điềm tĩnh, quan sát kỹ và ít bộc lộ cảm xúc.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": false
+    },
+    {
+      "id": "loc",
+      "name": "Trần Văn Lộc",
+      "age": 57,
+      "occupation": "Cựu trưởng trạm",
+      "relationship": "Biết về đường hầm và hang biển bị niêm phong.",
+      "personality": "Cởi mở nhưng phản ứng phòng thủ khi bị hỏi về timeline.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": false
+    },
+    {
+      "id": "sonia",
+      "name": "Lê Sơn Hà",
+      "age": 28,
+      "occupation": "Phóng viên hàng hải",
+      "relationship": "Đang theo dấu một đường dây buôn lậu qua đảo.",
+      "personality": "Điềm tĩnh, quan sát kỹ và ít bộc lộ cảm xúc.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": false
+    }
+  ],
+  "locations": [
+    {
+      "id": "case006-loc-1-dinh-thap",
+      "name": "Đỉnh tháp",
+      "description": "Thấu kính vẫn nguyên, nhưng bảng điều khiển báo mất nguồn.",
+      "connectedLocationIds": [
+        "case006-loc-2-phong-vo-tuyen",
+        "case006-loc-3-hang-bien-phia-bac"
+      ],
+      "locked": false,
+      "unlockCondition": null
+    },
+    {
+      "id": "case006-loc-2-phong-vo-tuyen",
+      "name": "Phòng vô tuyến",
+      "description": "Máy điện báo phát một chuỗi SOS lặp hoàn hảo.",
+      "connectedLocationIds": [
+        "case006-loc-1-dinh-thap",
+        "case006-loc-3-hang-bien-phia-bac"
+      ],
+      "locked": true,
+      "unlockCondition": {
+        "op": "HAS_ALL_EVIDENCE",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03"
+        ]
+      }
+    },
+    {
+      "id": "case006-loc-3-hang-bien-phia-bac",
+      "name": "Hang biển phía bắc",
+      "description": "Chỉ có thể tiếp cận khi thủy triều rút.",
+      "connectedLocationIds": [
+        "case006-loc-1-dinh-thap",
+        "case006-loc-2-phong-vo-tuyen"
+      ],
+      "locked": true,
+      "unlockCondition": {
+        "op": "HAS_ALL_EVIDENCE",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03",
+          "ev-04"
+        ]
+      }
+    },
+    {
+      "id": "case006-loc-4-north-sea-cave",
+      "name": "North Sea Cave",
+      "description": "Khu vực chỉ mở khi người chơi hoàn thành điều kiện điều tra tương ứng.",
+      "connectedLocationIds": [
+        "case006-loc-1-dinh-thap",
+        "case006-loc-2-phong-vo-tuyen"
+      ],
+      "locked": true,
+      "unlockCondition": {
+        "op": "HAS_ALL_EVIDENCE",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03",
+          "ev-04",
+          "ev-05"
+        ]
+      }
+    },
+    {
+      "id": "north-sea-cave",
+      "name": "North Sea Cave",
+      "description": "Khu vực chỉ mở khi người chơi hoàn thành điều kiện điều tra tương ứng.",
+      "connectedLocationIds": [
+        "case006-loc-1-dinh-thap",
+        "case006-loc-2-phong-vo-tuyen"
+      ],
+      "locked": true,
+      "unlockCondition": null
+    }
+  ],
+  "timeline": [
+    {
+      "id": "case006-time-1",
+      "time": "02:50",
+      "actor": "Trưởng trạm",
+      "action": "Ghi nhận tàu hàng đi vào vùng biển phía nam.",
+      "location": "Đỉnh tháp"
+    },
+    {
+      "id": "case006-time-2",
+      "time": "03:05",
+      "actor": "Thanh Hân",
+      "action": "Nhận ca trực sớm nhưng không ký sổ.",
+      "location": "Phòng máy"
+    },
+    {
+      "id": "case006-time-3",
+      "time": "04:16",
+      "actor": "Bộ hẹn giờ",
+      "action": "Ngắt nguồn đèn và phát SOS tự động.",
+      "location": "Hang biển"
+    },
+    {
+      "id": "case006-time-4",
+      "time": "04:22",
+      "actor": "Tàu hàng",
+      "action": "Đổi hướng theo tín hiệu đèn đỏ giả.",
+      "location": "Bãi đá phía bắc"
+    },
+    {
+      "id": "case006-time-5",
+      "time": "05:03",
+      "actor": "Đội cứu hộ",
+      "action": "Đến tọa độ sai trong bản tin đã sửa.",
+      "location": "Biển phía tây"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-01",
+      "title": "Bóng đèn còn nguyên",
+      "type": "Thiết bị",
+      "location": "Đỉnh tháp",
+      "description": "Bóng đèn hải đăng không hề cháy.",
+      "detail": "Nguồn điện bị ngắt có chủ đích ở bảng điều khiển phụ.",
+      "importance": "then chốt",
+      "hidden": false,
+      "unlockCondition": null,
+      "relatedCharacterIds": [
+        "han"
+      ],
+      "relatedEventIds": [
+        "case006-time-1"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-02",
+      "title": "Muối trên cầu dao",
+      "type": "Hóa học",
+      "location": "Phòng máy",
+      "description": "Tinh thể muối bám bên trong hộp cầu dao kín.",
+      "detail": "Nước biển được đưa vào bằng ống nhỏ để gây chập trễ.",
+      "importance": "then chốt",
+      "hidden": false,
+      "unlockCondition": null,
+      "relatedCharacterIds": [
+        "nam"
+      ],
+      "relatedEventIds": [
+        "case006-time-2"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-03",
+      "title": "Bản tin thời tiết sửa tay",
+      "type": "Tài liệu",
+      "location": "Phòng vô tuyến",
+      "description": "Hướng gió bị đổi từ đông sang tây.",
+      "detail": "Dữ liệu giả khiến lộ trình tàu cứu hộ bị tính sai.",
+      "importance": "quan trọng",
+      "hidden": false,
+      "unlockCondition": null,
+      "relatedCharacterIds": [
+        "yen"
+      ],
+      "relatedEventIds": [
+        "case006-time-3"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-04",
+      "title": "Dây neo cắt chéo",
+      "type": "Dấu vết",
+      "location": "Bến đá",
+      "description": "Mặt cắt dây neo rất phẳng.",
+      "detail": "Dây bị cắt bằng dao chuyên dụng chứ không đứt do bão.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-01"
+      },
+      "relatedCharacterIds": [
+        "han"
+      ],
+      "relatedEventIds": [
+        "case006-time-4"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-05",
+      "title": "Đèn pin thiếu pin",
+      "type": "Vật thể",
+      "location": "Kho cứu hộ",
+      "description": "Một viên pin công suất lớn đã bị lấy.",
+      "detail": "Pin tương thích với bộ phát tín hiệu cầm tay.",
+      "importance": "bổ trợ",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-02"
+      },
+      "relatedCharacterIds": [
+        "sonia"
+      ],
+      "relatedEventIds": [
+        "case006-time-5"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-06",
+      "title": "Tín hiệu Morse giả",
+      "type": "Âm thanh",
+      "location": "Máy ghi vô tuyến",
+      "description": "Chuỗi SOS có khoảng nghỉ đều tuyệt đối.",
+      "detail": "Đó là bản phát tự động, không phải tín hiệu từ người gặp nạn.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-03"
+      },
+      "relatedCharacterIds": [
+        "han"
+      ],
+      "relatedEventIds": [
+        "case006-time-1"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-07",
+      "title": "Bản đồ có lớp mực mới",
+      "type": "Tài liệu",
+      "location": "Phòng bản đồ",
+      "description": "Một bãi đá ngầm được khoanh bằng mực chưa khô.",
+      "detail": "Vị trí khoanh sai lệch đúng 400 mét so với thực tế.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-04"
+      },
+      "relatedCharacterIds": [
+        "han"
+      ],
+      "relatedEventIds": [
+        "case006-time-2"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-08",
+      "title": "Vết dầu máy trên áo",
+      "type": "Dấu vết",
+      "location": "Phòng nghỉ",
+      "description": "Áo khoác của Hân dính dầu máy phát điện.",
+      "detail": "Hân khai chưa từng vào phòng máy trong đêm.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-05"
+      },
+      "relatedCharacterIds": [
+        "yen"
+      ],
+      "relatedEventIds": [
+        "case006-time-3"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-09",
+      "title": "Nhật ký trực bị xé",
+      "type": "Tài liệu",
+      "location": "Bàn trưởng trạm",
+      "description": "Trang ghi ca 03:00 đã bị xé khỏi sổ.",
+      "detail": "Vết hằn cho thấy Hân đổi ca với nạn nhân.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-06"
+      },
+      "relatedCharacterIds": [
+        "loc"
+      ],
+      "relatedEventIds": [
+        "case006-time-4"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-10",
+      "title": "Ống đồng mảnh",
+      "type": "Vật thể",
+      "location": "Rãnh thoát nước",
+      "description": "Ống đồng dài 1,2 mét còn đọng nước mặn.",
+      "detail": "Được dùng để dẫn nước biển vào cầu dao từ bên ngoài.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-07"
+      },
+      "relatedCharacterIds": [
+        "han"
+      ],
+      "relatedEventIds": [
+        "case006-time-5"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-11",
+      "title": "Mảnh kính đỏ",
+      "type": "Vật thể",
+      "location": "Lối xuống hang",
+      "description": "Kính lọc đỏ vỡ nằm giữa các bậc đá.",
+      "detail": "Thuộc đèn tín hiệu bí mật trong hang buôn lậu.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-08"
+      },
+      "relatedCharacterIds": [
+        "han"
+      ],
+      "relatedEventIds": [
+        "case006-time-1"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-12",
+      "title": "Tọa độ mã hóa",
+      "type": "Kỹ thuật số",
+      "location": "Máy điện báo",
+      "description": "Một chuỗi số được gửi trước khi đèn tắt.",
+      "detail": "Giải mã thành tọa độ điểm hẹn ngoài khơi.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-09"
+      },
+      "relatedCharacterIds": [
+        "nam"
+      ],
+      "relatedEventIds": [
+        "case006-time-2"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-13",
+      "title": "Dấu chân phủ rong",
+      "type": "Dấu vết",
+      "location": "Bờ phía bắc",
+      "description": "Dấu ủng đi từ hang biển về trạm.",
+      "detail": "Kích thước và vết rách đế khớp ủng của Hân.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-10"
+      },
+      "relatedCharacterIds": [
+        "han"
+      ],
+      "relatedEventIds": [
+        "case006-time-3"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-14",
+      "title": "Hợp đồng bảo hiểm tàu",
+      "type": "Tài liệu",
+      "location": "Két sắt",
+      "description": "Hân là người thụ hưởng gián tiếp của lô hàng.",
+      "detail": "Tai nạn trên bãi đá sẽ xóa nợ và che đường dây buôn lậu.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-11"
+      },
+      "relatedCharacterIds": [
+        "loc"
+      ],
+      "relatedEventIds": [
+        "case006-time-4"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-15",
+      "title": "Bộ hẹn giờ cơ khí",
+      "type": "Thiết bị",
+      "location": "Hang biển",
+      "description": "Bộ hẹn giờ dừng ở 04:16.",
+      "detail": "Nó đồng bộ việc ngắt điện, phát SOS giả và bật đèn đỏ dẫn tàu.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-12"
+      },
+      "relatedCharacterIds": [
+        "sonia"
+      ],
+      "relatedEventIds": [
+        "case006-time-5"
+      ],
+      "isFake": false
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "case006-dialogue-han",
+      "npcId": "han",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Tôi đã khai tất cả những gì mình nhớ.",
+      "condition": null
+    },
+    {
+      "id": "case006-dialogue-nam",
+      "npcId": "nam",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Nhận tín hiệu đầu tiên nhưng đến sai tọa độ.",
+      "condition": null
+    },
+    {
+      "id": "case006-dialogue-yen",
+      "npcId": "yen",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Lập bản tin hướng gió trong đêm xảy ra sự cố.",
+      "condition": null
+    },
+    {
+      "id": "case006-dialogue-loc",
+      "npcId": "loc",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Biết về đường hầm và hang biển bị niêm phong.",
+      "condition": null
+    },
+    {
+      "id": "case006-dialogue-sonia",
+      "npcId": "sonia",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Đang theo dấu một đường dây buôn lậu qua đảo.",
+      "condition": null
+    }
+  ],
+  "objectives": [
+    {
+      "id": "case006-objective-solve",
+      "title": "Xác định hung thủ và chứng minh thủ pháp",
+      "completedCondition": {
+        "op": "FLAG_EQUALS",
+        "key": "accused",
+        "value": "han"
+      },
+      "reward": {
+        "score": 500
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "open-sea-cave",
+      "when": [
+        {
+          "op": "HAS_ALL_EVIDENCE",
+          "evidenceIds": [
+            "ev-07",
+            "ev-11",
+            "ev-13"
+          ]
+        }
+      ],
+      "then": [
+        {
+          "type": "UNLOCK_LOCATION",
+          "locationId": "north-sea-cave"
+        }
+      ],
+      "once": true,
+      "priority": 0
+    },
+    {
+      "id": "rebuild-signal-chain",
+      "when": [
+        {
+          "op": "HAS_ALL_EVIDENCE",
+          "evidenceIds": [
+            "ev-02",
+            "ev-06",
+            "ev-15"
+          ]
+        }
+      ],
+      "then": [
+        {
+          "type": "TRIGGER_EVENT",
+          "eventId": "signal-chain-reconstruction"
+        },
+        {
+          "type": "SET_FLAG",
+          "key": "provedSignalChain",
+          "value": true
+        }
+      ],
+      "once": true,
+      "priority": 0
+    },
+    {
+      "id": "rescue-survivor",
+      "when": [
+        {
+          "op": "HAS_ALL_EVIDENCE",
+          "evidenceIds": [
+            "ev-05",
+            "ev-12"
+          ]
+        }
+      ],
+      "then": [
+        {
+          "type": "SET_FLAG",
+          "key": "rescuedSurvivor",
+          "value": true
+        }
+      ],
+      "once": true,
+      "priority": 0
+    }
+  ],
+  "events": [
+    {
+      "id": "signal-chain-reconstruction",
+      "trigger": [],
+      "actions": [
+        {
+          "type": "SET_FLAG",
+          "key": "event:signal-chain-reconstruction",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "good",
+      "type": "good",
+      "title": "Ánh sáng thật trở lại",
+      "description": "Bạn nối bộ hẹn giờ, SOS giả và đường dây buôn lậu để chứng minh Hân đã dàn dựng toàn bộ tai nạn.",
+      "priority": 20,
+      "conditions": [
+        {
+          "op": "FLAG_EQUALS",
+          "key": "accused",
+          "value": "han"
+        },
+        {
+          "op": "FLAG_EQUALS",
+          "key": "provedSignalChain",
+          "value": true
+        },
+        {
+          "op": "HAS_ALL_EVIDENCE",
+          "evidenceIds": [
+            "ev-01",
+            "ev-02",
+            "ev-03",
+            "ev-04",
+            "ev-05",
+            "ev-06",
+            "ev-07",
+            "ev-08"
+          ]
+        }
+      ],
+      "scoreModifier": 500
+    },
+    {
+      "id": "bad",
+      "type": "bad",
+      "title": "Biển xóa mọi dấu vết",
+      "description": "Thủy triều dâng cuốn mất hang biển và con tàu không bao giờ được tìm thấy.",
+      "priority": 1,
+      "conditions": [],
+      "scoreModifier": 0
+    },
+    {
+      "id": "secret",
+      "type": "secret",
+      "title": "Tín hiệu thứ hai",
+      "description": "Bạn giải mã tọa độ phụ, cứu được người sống sót và mở ra danh sách toàn bộ đường dây.",
+      "priority": 30,
+      "conditions": [
+        {
+          "op": "FLAG_EQUALS",
+          "key": "accused",
+          "value": "han"
+        },
+        {
+          "op": "FLAG_EQUALS",
+          "key": "rescuedSurvivor",
+          "value": true
+        }
+      ],
+      "scoreModifier": 750
+    }
+  ],
   "aiMetadata": {
     "theme": "isolated storm lighthouse",
     "tone": "survival maritime noir",
@@ -13,57 +746,5 @@
       "secret ending requires optional rescue chain",
       "no clue may depend on specialist knowledge without an in-case explanation"
     ]
-  },
-  "rules": [
-    {
-      "id": "open-sea-cave",
-      "when": [
-        { "op": "HAS_ALL_EVIDENCE", "evidenceIds": ["ev-07", "ev-11", "ev-13"] }
-      ],
-      "then": [
-        { "type": "UNLOCK_LOCATION", "locationId": "north-sea-cave" }
-      ],
-      "once": true
-    },
-    {
-      "id": "rebuild-signal-chain",
-      "when": [
-        { "op": "HAS_ALL_EVIDENCE", "evidenceIds": ["ev-02", "ev-06", "ev-15"] }
-      ],
-      "then": [
-        { "type": "TRIGGER_EVENT", "eventId": "signal-chain-reconstruction" },
-        { "type": "SET_FLAG", "key": "provedSignalChain", "value": true }
-      ],
-      "once": true
-    },
-    {
-      "id": "rescue-survivor",
-      "when": [
-        { "op": "HAS_ALL_EVIDENCE", "evidenceIds": ["ev-05", "ev-12"] }
-      ],
-      "then": [
-        { "type": "SET_FLAG", "key": "rescuedSurvivor", "value": true }
-      ],
-      "once": true
-    }
-  ],
-  "endings": [
-    {
-      "id": "secret",
-      "priority": 30,
-      "conditions": [
-        { "op": "FLAG_EQUALS", "key": "accused", "value": "han" },
-        { "op": "FLAG_EQUALS", "key": "rescuedSurvivor", "value": true }
-      ]
-    },
-    {
-      "id": "good",
-      "priority": 20,
-      "conditions": [
-        { "op": "FLAG_EQUALS", "key": "accused", "value": "han" },
-        { "op": "FLAG_EQUALS", "key": "provedSignalChain", "value": true }
-      ]
-    },
-    { "id": "bad", "priority": 1, "conditions": [] }
-  ]
+  }
 }

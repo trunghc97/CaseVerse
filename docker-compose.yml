@@ -3,10 +3,20 @@ services:
     build:
       context: .
       dockerfile: docker/web.Dockerfile
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
+        NEXT_PUBLIC_AI_STUDIO_ENABLED: "false"
     ports: ["3000:3000"]
     environment:
       NEXT_PUBLIC_API_URL: http://localhost:4000/api/v1
-    depends_on: [api]
+      NEXT_PUBLIC_AI_STUDIO_ENABLED: "false"
+    depends_on:
+      api: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
   api:
     build:
       context: .
@@ -24,7 +34,12 @@ services:
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
-      minio: { condition: service_started }
+      minio: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/v1/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
   postgres:
     image: postgres:16-alpine
     ports: ["5432:5432"]
@@ -42,4 +57,9 @@ services:
     ports: ["9000:9000", "9001:9001"]
     environment: { MINIO_ROOT_USER: caseverse, MINIO_ROOT_PASSWORD: caseverse-secret }
     volumes: ["minio_data:/data"]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:9000/minio/health/live"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 volumes: { postgres_data: {}, redis_data: {}, minio_data: {} }

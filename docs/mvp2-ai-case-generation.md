@@ -1,5 +1,24 @@
 # MVP2 — AI Case Generation
 
+## Implementation status
+
+The first runnable vertical slice is implemented:
+
+- Case Package v2 schema, six migrated authored cases and deterministic validators.
+- 20 benchmark briefs with automated generation acceptance.
+- Provider-neutral interface, configurable structured HTTP LLM adapter and offline
+  deterministic fallback.
+- Staged jobs, retry metadata, draft revisions, validation, repair, preview and
+  immutable runtime publish APIs.
+- Case Studio brief form, progress, validation panel, revision editing, engine
+  playtest and publish flow.
+- Prisma models and initial PostgreSQL migration for the production persistence
+  layer.
+
+Remaining production work is Redis/BullMQ execution, Prisma-backed repositories,
+author/publisher RBAC, artifact checksum caching, moderation and model-specific
+quality tuning. See `mvp2-acceptance-report.md` for tested scope and evidence.
+
 ## Outcome
 
 MVP2 adds a Case Studio where an author describes a case and receives a playable,
@@ -201,4 +220,3 @@ generation attempt.
 - Every published case records prompt version, model, validation report and human
   approver.
 - Existing six authored cases play unchanged when AI services are unavailable.
-

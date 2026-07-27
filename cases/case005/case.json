@@ -1,7 +1,716 @@
 {
+  "schemaVersion": "2.0",
   "id": "case005",
+  "code": "CV-005",
   "version": "1.0.0",
+  "status": "PUBLISHED",
   "title": "Bản Nhạc Không Người Chơi",
+  "description": "Đại dương cầm vang lên trong căn phòng khóa kín, nhưng nghệ sĩ đã chết trước nốt nhạc đầu tiên.",
+  "difficulty": "MEDIUM",
+  "estimatedTime": 70,
+  "playerCount": 1,
+  "tags": [
+    "Âm nhạc",
+    "Cơ chế",
+    "Alibi"
+  ],
+  "author": "CaseVerse Studio",
+  "theme": "Nhạc viện cổ",
+  "murdererId": "duy",
+  "story": {
+    "intro": "Khán giả nghe trọn phần độc tấu từ sau cánh cửa phòng hòa nhạc đã khóa. Khi cửa được phá, nghệ sĩ nằm bất động và chiếc đàn vẫn ngân nốt cuối dù ghế đàn hoàn toàn trống.",
+    "crime": "Một buổi biểu diễn diễn ra không có người chơi và trở thành alibi hoàn hảo cho hung thủ.",
+    "goal": "Phân biệt âm thanh trực tiếp với bản thu, giải thích cơ cấu của cây đàn và phá vỡ mốc thời gian giả.",
+    "background": "Vụ án diễn ra tại Nhạc viện cổ. Tất cả thông tin cần thiết để suy luận đều nằm trong hồ sơ."
+  },
+  "characters": [
+    {
+      "id": "duy",
+      "name": "Võ Thành Duy",
+      "age": 43,
+      "occupation": "Giảng viên sáng tác",
+      "relationship": "Bị nạn nhân tố đạo nhạc một tác phẩm chưa công bố.",
+      "personality": "Điềm tĩnh, quan sát kỹ và ít bộc lộ cảm xúc.",
+      "secret": "Che giấu vai trò trong vụ án và tìm cách bảo vệ alibi.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [
+        {
+          "time": "20:58",
+          "location": "Phòng thu",
+          "action": "Tạo tệp MIDI tự động trong phòng thu."
+        }
+      ],
+      "portrait": null,
+      "isMurderer": true
+    },
+    {
+      "id": "an",
+      "name": "Trịnh Tú An",
+      "age": 24,
+      "occupation": "Nghệ sĩ violin",
+      "relationship": "Có mặt ở cánh gà trước buổi diễn.",
+      "personality": "Cởi mở nhưng phản ứng phòng thủ khi bị hỏi về timeline.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": false
+    },
+    {
+      "id": "minh",
+      "name": "Phan Nhật Minh",
+      "age": 36,
+      "occupation": "Kỹ sư âm thanh",
+      "relationship": "Quản lý phòng thu và hệ thống loa.",
+      "personality": "Điềm tĩnh, quan sát kỹ và ít bộc lộ cảm xúc.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": false
+    },
+    {
+      "id": "thu",
+      "name": "Đặng Hoài Thu",
+      "age": 51,
+      "occupation": "Hiệu trưởng",
+      "relationship": "Muốn tránh một bê bối làm tổn hại nhạc viện.",
+      "personality": "Cởi mở nhưng phản ứng phòng thủ khi bị hỏi về timeline.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": false
+    },
+    {
+      "id": "khoi",
+      "name": "Lâm Quang Khôi",
+      "age": 29,
+      "occupation": "Trợ giảng piano",
+      "relationship": "Người khóa phòng theo yêu cầu của nạn nhân.",
+      "personality": "Điềm tĩnh, quan sát kỹ và ít bộc lộ cảm xúc.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [
+        {
+          "time": "21:10",
+          "location": "Hành lang",
+          "action": "Khóa cửa phòng theo yêu cầu từ bên trong."
+        }
+      ],
+      "portrait": null,
+      "isMurderer": false
+    }
+  ],
+  "locations": [
+    {
+      "id": "case005-loc-1-phong-hoa-nhac",
+      "name": "Phòng hòa nhạc",
+      "description": "Đại dương cầm, ghế trống và cửa khóa từ bên trong.",
+      "connectedLocationIds": [
+        "case005-loc-2-phong-thu",
+        "case005-loc-3-khoang-duoi-san-khau"
+      ],
+      "locked": false,
+      "unlockCondition": null
+    },
+    {
+      "id": "case005-loc-2-phong-thu",
+      "name": "Phòng thu",
+      "description": "Lưu mọi bản ghi diễn tập của nhạc viện.",
+      "connectedLocationIds": [
+        "case005-loc-1-phong-hoa-nhac",
+        "case005-loc-3-khoang-duoi-san-khau"
+      ],
+      "locked": true,
+      "unlockCondition": {
+        "op": "HAS_ALL_EVIDENCE",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03"
+        ]
+      }
+    },
+    {
+      "id": "case005-loc-3-khoang-duoi-san-khau",
+      "name": "Khoang dưới sân khấu",
+      "description": "Hệ dây điện và loa ẩn chạy bên dưới sàn.",
+      "connectedLocationIds": [
+        "case005-loc-1-phong-hoa-nhac",
+        "case005-loc-2-phong-thu"
+      ],
+      "locked": true,
+      "unlockCondition": {
+        "op": "HAS_ALL_EVIDENCE",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03",
+          "ev-04"
+        ]
+      }
+    },
+    {
+      "id": "case005-loc-4-stage-crawlspace",
+      "name": "Stage Crawlspace",
+      "description": "Khu vực chỉ mở khi người chơi hoàn thành điều kiện điều tra tương ứng.",
+      "connectedLocationIds": [
+        "case005-loc-1-phong-hoa-nhac",
+        "case005-loc-2-phong-thu"
+      ],
+      "locked": true,
+      "unlockCondition": {
+        "op": "HAS_ALL_EVIDENCE",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03",
+          "ev-04",
+          "ev-05"
+        ]
+      }
+    },
+    {
+      "id": "stage-crawlspace",
+      "name": "Stage Crawlspace",
+      "description": "Khu vực chỉ mở khi người chơi hoàn thành điều kiện điều tra tương ứng.",
+      "connectedLocationIds": [
+        "case005-loc-1-phong-hoa-nhac",
+        "case005-loc-2-phong-thu"
+      ],
+      "locked": true,
+      "unlockCondition": null
+    }
+  ],
+  "timeline": [
+    {
+      "id": "case005-time-1",
+      "time": "20:45",
+      "actor": "Nạn nhân",
+      "action": "Vào phòng hòa nhạc để chuẩn bị độc tấu.",
+      "location": "Phòng hòa nhạc"
+    },
+    {
+      "id": "case005-time-2",
+      "time": "20:58",
+      "actor": "Thành Duy",
+      "action": "Tạo tệp MIDI tự động trong phòng thu.",
+      "location": "Phòng thu"
+    },
+    {
+      "id": "case005-time-3",
+      "time": "21:10",
+      "actor": "Quang Khôi",
+      "action": "Khóa cửa phòng theo yêu cầu từ bên trong.",
+      "location": "Hành lang"
+    },
+    {
+      "id": "case005-time-4",
+      "time": "21:18",
+      "actor": "Khán giả",
+      "action": "Nghe bản độc tấu bắt đầu.",
+      "location": "Khán phòng"
+    },
+    {
+      "id": "case005-time-5",
+      "time": "21:32",
+      "actor": "Bảo vệ",
+      "action": "Phá cửa khi không nhận được phản hồi.",
+      "location": "Phòng hòa nhạc"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-01",
+      "title": "Bản nhạc bị đảo trang",
+      "type": "Tài liệu",
+      "location": "Phòng hòa nhạc",
+      "description": "Trang 3 và 4 bị đặt sai thứ tự.",
+      "detail": "Thứ tự sai tạo đúng khoảng nghỉ dùng để che một âm thanh khác.",
+      "importance": "quan trọng",
+      "hidden": false,
+      "unlockCondition": null,
+      "relatedCharacterIds": [
+        "duy"
+      ],
+      "relatedEventIds": [
+        "case005-time-1"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-02",
+      "title": "Phím đàn dính bột",
+      "type": "Dấu vết",
+      "location": "Đại dương cầm",
+      "description": "Ba phím đàn có lớp bột than mỏng.",
+      "detail": "Bột than được dùng để đánh dấu cơ cấu tự chơi.",
+      "importance": "then chốt",
+      "hidden": false,
+      "unlockCondition": null,
+      "relatedCharacterIds": [
+        "an"
+      ],
+      "relatedEventIds": [
+        "case005-time-2"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-03",
+      "title": "Dây cước trong thùng đàn",
+      "type": "Vật thể",
+      "location": "Sau sân khấu",
+      "description": "Cuộn dây cước còn thiếu gần hai mét.",
+      "detail": "Dây được luồn qua pedal để kích hoạt đàn từ xa.",
+      "importance": "then chốt",
+      "hidden": false,
+      "unlockCondition": null,
+      "relatedCharacterIds": [
+        "minh"
+      ],
+      "relatedEventIds": [
+        "case005-time-3"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-04",
+      "title": "Máy đếm nhịp lệch",
+      "type": "Thiết bị",
+      "location": "Phòng tập",
+      "description": "Máy đếm nhịp chạy chậm mười hai giây mỗi phút.",
+      "detail": "Mốc thời gian trong lời khai dựa trên nhịp sai.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-01"
+      },
+      "relatedCharacterIds": [
+        "duy"
+      ],
+      "relatedEventIds": [
+        "case005-time-4"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-05",
+      "title": "Vệt nhựa thông",
+      "type": "Hóa học",
+      "location": "Tay nắm cửa",
+      "description": "Nhựa thông violin bám trên cửa phòng khóa.",
+      "detail": "Người chơi violin đã chạm cửa sau thời điểm họ khai rời đi.",
+      "importance": "bổ trợ",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-02"
+      },
+      "relatedCharacterIds": [
+        "khoi"
+      ],
+      "relatedEventIds": [
+        "case005-time-5"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-06",
+      "title": "Bản ghi âm hai lớp",
+      "type": "Âm thanh",
+      "location": "Máy thu",
+      "description": "Tiếng đàn có một đoạn vọng lặp hoàn hảo.",
+      "detail": "Buổi biểu diễn được phát từ bản thu, không có người chơi trực tiếp.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-03"
+      },
+      "relatedCharacterIds": [
+        "duy"
+      ],
+      "relatedEventIds": [
+        "case005-time-1"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-07",
+      "title": "Vé gửi xe 21:42",
+      "type": "Tài liệu",
+      "location": "Áo khoác",
+      "description": "Vé ghi thời điểm rời bãi xe sớm hơn lời khai.",
+      "detail": "Nghi phạm quay lại bằng cửa nhân viên.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-04"
+      },
+      "relatedCharacterIds": [
+        "duy"
+      ],
+      "relatedEventIds": [
+        "case005-time-2"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-08",
+      "title": "Ốc vít mới thay",
+      "type": "Cơ khí",
+      "location": "Pedal đàn",
+      "description": "Hai vít sáng màu hơn phần còn lại.",
+      "detail": "Pedal vừa bị tháo để lắp cơ cấu kéo từ xa.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-05"
+      },
+      "relatedCharacterIds": [
+        "minh"
+      ],
+      "relatedEventIds": [
+        "case005-time-3"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-09",
+      "title": "Cuộc gọi không tiếng nói",
+      "type": "Kỹ thuật số",
+      "location": "Điện thoại nạn nhân",
+      "description": "Cuộc gọi kéo dài 46 giây chỉ có tiếng nhạc.",
+      "detail": "Giai điệu là tín hiệu xác nhận căn phòng đã trống.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-06"
+      },
+      "relatedCharacterIds": [
+        "thu"
+      ],
+      "relatedEventIds": [
+        "case005-time-4"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-10",
+      "title": "Nút áo xà cừ",
+      "type": "Vật thể",
+      "location": "Gầm sân khấu",
+      "description": "Nút áo đồng phục khoa sáng tác.",
+      "detail": "Thuộc chiếc áo của giảng viên Duy.",
+      "importance": "bổ trợ",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-07"
+      },
+      "relatedCharacterIds": [
+        "duy"
+      ],
+      "relatedEventIds": [
+        "case005-time-5"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-11",
+      "title": "Email tranh chấp bản quyền",
+      "type": "Kỹ thuật số",
+      "location": "Laptop",
+      "description": "Nạn nhân dọa công bố bản nhạc bị đánh cắp.",
+      "detail": "Duy có động cơ ngăn buổi công bố sáng hôm sau.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-08"
+      },
+      "relatedCharacterIds": [
+        "duy"
+      ],
+      "relatedEventIds": [
+        "case005-time-1"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-12",
+      "title": "Sơ đồ dây điện",
+      "type": "Tài liệu",
+      "location": "Phòng kỹ thuật",
+      "description": "Một đường cấp điện phụ được tô đỏ.",
+      "detail": "Đường này cấp cho loa ẩn dưới sân khấu.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-09"
+      },
+      "relatedCharacterIds": [
+        "an"
+      ],
+      "relatedEventIds": [
+        "case005-time-2"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-13",
+      "title": "Dấu giày trên bục",
+      "type": "Dấu vết",
+      "location": "Cánh gà",
+      "description": "Vết đế giày có nốt cao su hình tam giác.",
+      "detail": "Khớp với giày biểu diễn của Duy.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-10"
+      },
+      "relatedCharacterIds": [
+        "duy"
+      ],
+      "relatedEventIds": [
+        "case005-time-3"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-14",
+      "title": "Chìa khóa phòng thu",
+      "type": "Vật thể",
+      "location": "Tủ nhạc cụ",
+      "description": "Chìa khóa dự phòng bị giấu trong hộp sáo.",
+      "detail": "Cho phép lấy bản thu mà không ghi nhận trên hệ thống.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-11"
+      },
+      "relatedCharacterIds": [
+        "thu"
+      ],
+      "relatedEventIds": [
+        "case005-time-4"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-15",
+      "title": "Phiên bản MIDI",
+      "type": "Kỹ thuật số",
+      "location": "Máy tính phòng thu",
+      "description": "Tệp tự động điều khiển đúng phần nhạc đã vang lên.",
+      "detail": "Tệp được tạo bằng tài khoản của Duy lúc 20:58.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-12"
+      },
+      "relatedCharacterIds": [
+        "khoi"
+      ],
+      "relatedEventIds": [
+        "case005-time-5"
+      ],
+      "isFake": false
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "case005-dialogue-duy",
+      "npcId": "duy",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Tôi đã khai tất cả những gì mình nhớ.",
+      "condition": null
+    },
+    {
+      "id": "case005-dialogue-an",
+      "npcId": "an",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Có mặt ở cánh gà trước buổi diễn.",
+      "condition": null
+    },
+    {
+      "id": "case005-dialogue-minh",
+      "npcId": "minh",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Quản lý phòng thu và hệ thống loa.",
+      "condition": null
+    },
+    {
+      "id": "case005-dialogue-thu",
+      "npcId": "thu",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Muốn tránh một bê bối làm tổn hại nhạc viện.",
+      "condition": null
+    },
+    {
+      "id": "case005-dialogue-khoi",
+      "npcId": "khoi",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Người khóa phòng theo yêu cầu của nạn nhân.",
+      "condition": null
+    }
+  ],
+  "objectives": [
+    {
+      "id": "case005-objective-solve",
+      "title": "Xác định hung thủ và chứng minh thủ pháp",
+      "completedCondition": {
+        "op": "FLAG_EQUALS",
+        "key": "accused",
+        "value": "duy"
+      },
+      "reward": {
+        "score": 500
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "open-stage-crawlspace",
+      "when": [
+        {
+          "op": "HAS_ALL_EVIDENCE",
+          "evidenceIds": [
+            "ev-03",
+            "ev-08",
+            "ev-12"
+          ]
+        }
+      ],
+      "then": [
+        {
+          "type": "UNLOCK_LOCATION",
+          "locationId": "stage-crawlspace"
+        }
+      ],
+      "once": true,
+      "priority": 0
+    },
+    {
+      "id": "reconstruct-performance",
+      "when": [
+        {
+          "op": "HAS_ALL_EVIDENCE",
+          "evidenceIds": [
+            "ev-06",
+            "ev-15"
+          ]
+        }
+      ],
+      "then": [
+        {
+          "type": "TRIGGER_EVENT",
+          "eventId": "performance-reconstruction"
+        },
+        {
+          "type": "SET_FLAG",
+          "key": "provedPlayback",
+          "value": true
+        }
+      ],
+      "once": true,
+      "priority": 0
+    }
+  ],
+  "events": [
+    {
+      "id": "performance-reconstruction",
+      "trigger": [],
+      "actions": [
+        {
+          "type": "SET_FLAG",
+          "key": "event:performance-reconstruction",
+          "value": true
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "good",
+      "type": "good",
+      "title": "Nốt nhạc thứ mười ba",
+      "description": "Bạn chứng minh Duy phát bản thu và điều khiển pedal từ xa để dựng một buổi diễn không người chơi.",
+      "priority": 20,
+      "conditions": [
+        {
+          "op": "FLAG_EQUALS",
+          "key": "accused",
+          "value": "duy"
+        },
+        {
+          "op": "FLAG_EQUALS",
+          "key": "provedPlayback",
+          "value": true
+        },
+        {
+          "op": "HAS_ALL_EVIDENCE",
+          "evidenceIds": [
+            "ev-01",
+            "ev-02",
+            "ev-03",
+            "ev-04",
+            "ev-05"
+          ]
+        }
+      ],
+      "scoreModifier": 500
+    },
+    {
+      "id": "neutral",
+      "type": "neutral",
+      "title": "Bản thu bị xóa",
+      "description": "Bạn phá được thủ pháp nhưng chưa đủ dữ liệu số để buộc tội Duy.",
+      "priority": 10,
+      "conditions": [
+        {
+          "op": "FLAG_EQUALS",
+          "key": "provedPlayback",
+          "value": true
+        }
+      ],
+      "scoreModifier": 0
+    },
+    {
+      "id": "bad",
+      "type": "bad",
+      "title": "Tràng pháo tay cuối",
+      "description": "Khán giả vẫn tin họ đã nghe nạn nhân chơi đàn khi hung thủ rời nhạc viện.",
+      "priority": 1,
+      "conditions": [],
+      "scoreModifier": 0
+    }
+  ],
   "aiMetadata": {
     "theme": "locked concert hall",
     "tone": "melancholic noir",
@@ -12,46 +721,5 @@
       "mechanism must be physically reproducible",
       "digital evidence needs physical corroboration"
     ]
-  },
-  "rules": [
-    {
-      "id": "open-stage-crawlspace",
-      "when": [
-        { "op": "HAS_ALL_EVIDENCE", "evidenceIds": ["ev-03", "ev-08", "ev-12"] }
-      ],
-      "then": [
-        { "type": "UNLOCK_LOCATION", "locationId": "stage-crawlspace" }
-      ],
-      "once": true
-    },
-    {
-      "id": "reconstruct-performance",
-      "when": [
-        { "op": "HAS_ALL_EVIDENCE", "evidenceIds": ["ev-06", "ev-15"] }
-      ],
-      "then": [
-        { "type": "TRIGGER_EVENT", "eventId": "performance-reconstruction" },
-        { "type": "SET_FLAG", "key": "provedPlayback", "value": true }
-      ],
-      "once": true
-    }
-  ],
-  "endings": [
-    {
-      "id": "good",
-      "priority": 20,
-      "conditions": [
-        { "op": "FLAG_EQUALS", "key": "accused", "value": "duy" },
-        { "op": "FLAG_EQUALS", "key": "provedPlayback", "value": true }
-      ]
-    },
-    {
-      "id": "neutral",
-      "priority": 10,
-      "conditions": [
-        { "op": "FLAG_EQUALS", "key": "provedPlayback", "value": true }
-      ]
-    },
-    { "id": "bad", "priority": 1, "conditions": [] }
-  ]
+  }
 }

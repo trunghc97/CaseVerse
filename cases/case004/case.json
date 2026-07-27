@@ -1,7 +1,684 @@
 {
+  "schemaVersion": "2.0",
   "id": "case004",
+  "code": "CV-004",
   "version": "1.0.0",
+  "status": "PUBLISHED",
   "title": "Bức Tranh Sau Lớp Kính",
+  "description": "Một kiệt tác biến mất trong bốn phút mất điện. Hộp kính vẫn khóa và không ai rời phòng.",
+  "difficulty": "EASY",
+  "estimatedTime": 45,
+  "playerCount": 1,
+  "tags": [
+    "Trộm cắp",
+    "Phòng tranh",
+    "Quan sát"
+  ],
+  "author": "CaseVerse Studio",
+  "theme": "Bảo tàng mỹ thuật",
+  "murdererId": "vy",
+  "story": {
+    "intro": "Trong đêm khai mạc, đèn khu triển lãm B tắt đúng bốn phút. Khi ánh sáng trở lại, bức Lam Vũ trong hộp kính đã biến mất, thay vào đó là một bản sao chưa khô sơn.",
+    "crime": "Bức tranh bị tráo ngay trước mắt hàng chục khách mời mà hộp kính không bị phá.",
+    "goal": "Tìm đường di chuyển của bức tranh, xác định thời điểm tráo đổi và chỉ ra người có quyền mở hộp kính.",
+    "background": "Vụ án diễn ra tại Bảo tàng mỹ thuật. Tất cả thông tin cần thiết để suy luận đều nằm trong hồ sơ."
+  },
+  "characters": [
+    {
+      "id": "vy",
+      "name": "Phạm Hoàng Vỹ",
+      "age": 38,
+      "occupation": "Giám tuyển",
+      "relationship": "Người giữ chìa chuyên dụng của hộp kính.",
+      "personality": "Điềm tĩnh, quan sát kỹ và ít bộc lộ cảm xúc.",
+      "secret": "Che giấu vai trò trong vụ án và tìm cách bảo vệ alibi.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [
+        {
+          "time": "20:16",
+          "location": "Hành lang",
+          "action": "Đẩy một xe phủ nhung về phía kho."
+        }
+      ],
+      "portrait": null,
+      "isMurderer": true
+    },
+    {
+      "id": "ngoc",
+      "name": "Đỗ Minh Ngọc",
+      "age": 27,
+      "occupation": "Họa sĩ phục chế",
+      "relationship": "Người cuối cùng kiểm tra bức tranh trước khai mạc.",
+      "personality": "Cởi mở nhưng phản ứng phòng thủ khi bị hỏi về timeline.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [
+        {
+          "time": "19:50",
+          "location": "Phòng triển lãm B",
+          "action": "Hoàn tất kiểm tra lớp kính và niêm phong."
+        }
+      ],
+      "portrait": null,
+      "isMurderer": false
+    },
+    {
+      "id": "tam",
+      "name": "Trần Quốc Tâm",
+      "age": 44,
+      "occupation": "Trưởng an ninh",
+      "relationship": "Phụ trách camera và hệ thống báo động.",
+      "personality": "Điềm tĩnh, quan sát kỹ và ít bộc lộ cảm xúc.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": false
+    },
+    {
+      "id": "linh",
+      "name": "Nguyễn Thảo Linh",
+      "age": 31,
+      "occupation": "Phóng viên nghệ thuật",
+      "relationship": "Đang điều tra nguồn gốc thật của bức tranh.",
+      "personality": "Cởi mở nhưng phản ứng phòng thủ khi bị hỏi về timeline.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": false
+    },
+    {
+      "id": "bao",
+      "name": "Lê Gia Bảo",
+      "age": 52,
+      "occupation": "Nhà sưu tầm",
+      "relationship": "Từng đề nghị mua bức tranh nhưng bị từ chối.",
+      "personality": "Điềm tĩnh, quan sát kỹ và ít bộc lộ cảm xúc.",
+      "secret": "Giữ lại một chi tiết cá nhân chưa muốn công khai.",
+      "knowledge": [
+        "Biết một phần timeline",
+        "Có thông tin về ít nhất một nhân vật khác"
+      ],
+      "schedule": [],
+      "portrait": null,
+      "isMurderer": false
+    }
+  ],
+  "locations": [
+    {
+      "id": "case004-loc-1-phong-trien-lam-b",
+      "name": "Phòng triển lãm B",
+      "description": "Hộp kính còn khóa, khung tranh trống và mùi véc-ni rất nhẹ.",
+      "connectedLocationIds": [
+        "case004-loc-2-phong-phuc-che",
+        "case004-loc-3-kho-dao-cu"
+      ],
+      "locked": false,
+      "unlockCondition": null
+    },
+    {
+      "id": "case004-loc-2-phong-phuc-che",
+      "name": "Phòng phục chế",
+      "description": "Không gian chỉ nhân viên chuyên môn được phép vào.",
+      "connectedLocationIds": [
+        "case004-loc-1-phong-trien-lam-b",
+        "case004-loc-3-kho-dao-cu"
+      ],
+      "locked": true,
+      "unlockCondition": {
+        "op": "HAS_ALL_EVIDENCE",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03"
+        ]
+      }
+    },
+    {
+      "id": "case004-loc-3-kho-dao-cu",
+      "name": "Kho đạo cụ",
+      "description": "Các xe đẩy và khung tranh dự phòng được cất tại đây.",
+      "connectedLocationIds": [
+        "case004-loc-1-phong-trien-lam-b",
+        "case004-loc-2-phong-phuc-che"
+      ],
+      "locked": true,
+      "unlockCondition": {
+        "op": "HAS_ALL_EVIDENCE",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03",
+          "ev-04"
+        ]
+      }
+    },
+    {
+      "id": "case004-loc-4-restoration-room",
+      "name": "Restoration Room",
+      "description": "Khu vực chỉ mở khi người chơi hoàn thành điều kiện điều tra tương ứng.",
+      "connectedLocationIds": [
+        "case004-loc-1-phong-trien-lam-b",
+        "case004-loc-2-phong-phuc-che"
+      ],
+      "locked": true,
+      "unlockCondition": {
+        "op": "HAS_ALL_EVIDENCE",
+        "evidenceIds": [
+          "ev-01",
+          "ev-02",
+          "ev-03",
+          "ev-04",
+          "ev-05"
+        ]
+      }
+    },
+    {
+      "id": "restoration-room",
+      "name": "Restoration Room",
+      "description": "Khu vực chỉ mở khi người chơi hoàn thành điều kiện điều tra tương ứng.",
+      "connectedLocationIds": [
+        "case004-loc-1-phong-trien-lam-b",
+        "case004-loc-2-phong-phuc-che"
+      ],
+      "locked": true,
+      "unlockCondition": null
+    }
+  ],
+  "timeline": [
+    {
+      "id": "case004-time-1",
+      "time": "19:50",
+      "actor": "Minh Ngọc",
+      "action": "Hoàn tất kiểm tra lớp kính và niêm phong.",
+      "location": "Phòng triển lãm B"
+    },
+    {
+      "id": "case004-time-2",
+      "time": "20:13",
+      "actor": "Hệ thống",
+      "action": "Báo động khu B bị tắt bằng tài khoản giám tuyển.",
+      "location": "Phòng an ninh"
+    },
+    {
+      "id": "case004-time-3",
+      "time": "20:14",
+      "actor": "Khách mời",
+      "action": "Đèn khu triển lãm tắt.",
+      "location": "Phòng triển lãm B"
+    },
+    {
+      "id": "case004-time-4",
+      "time": "20:16",
+      "actor": "Hoàng Vỹ",
+      "action": "Đẩy một xe phủ nhung về phía kho.",
+      "location": "Hành lang"
+    },
+    {
+      "id": "case004-time-5",
+      "time": "20:18",
+      "actor": "Hệ thống",
+      "action": "Điện trở lại; bản sao được phát hiện.",
+      "location": "Phòng triển lãm B"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "ev-01",
+      "title": "Khung tranh còn ấm",
+      "type": "Vật thể",
+      "location": "Phòng triển lãm",
+      "description": "Mặt sau khung tranh ấm hơn nhiệt độ phòng.",
+      "detail": "Bức tranh mới được tháo khỏi khung chưa đầy ba mươi phút.",
+      "importance": "quan trọng",
+      "hidden": false,
+      "unlockCondition": null,
+      "relatedCharacterIds": [
+        "vy"
+      ],
+      "relatedEventIds": [
+        "case004-time-1"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-02",
+      "title": "Mảnh sơn xanh lam",
+      "type": "Vi thể",
+      "location": "Sàn gỗ",
+      "description": "Một vảy sơn nhỏ nằm cạnh bục trưng bày.",
+      "detail": "Sắc tố thuộc lớp sơn phục chế, không phải tranh gốc.",
+      "importance": "then chốt",
+      "hidden": false,
+      "unlockCondition": null,
+      "relatedCharacterIds": [
+        "ngoc"
+      ],
+      "relatedEventIds": [
+        "case004-time-2"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-03",
+      "title": "Vệt bánh xe nhỏ",
+      "type": "Dấu vết",
+      "location": "Hành lang",
+      "description": "Hai đường cao su mảnh chạy về phía kho.",
+      "detail": "Khoảng cách bánh khớp với xe đẩy của phòng phục chế.",
+      "importance": "quan trọng",
+      "hidden": false,
+      "unlockCondition": null,
+      "relatedCharacterIds": [
+        "tam"
+      ],
+      "relatedEventIds": [
+        "case004-time-3"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-04",
+      "title": "Thẻ khách bị gập",
+      "type": "Tài liệu",
+      "location": "Quầy lễ tân",
+      "description": "Thẻ khách số 17 có một nếp gập bất thường.",
+      "detail": "Nếp gập che mã giờ ra vào đã bị sửa bằng bút.",
+      "importance": "bổ trợ",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-01"
+      },
+      "relatedCharacterIds": [
+        "vy"
+      ],
+      "relatedEventIds": [
+        "case004-time-4"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-05",
+      "title": "Camera mất 4 phút",
+      "type": "Kỹ thuật số",
+      "location": "Phòng an ninh",
+      "description": "Đoạn ghi hình từ 20:14 đến 20:18 bị lặp.",
+      "detail": "Đây là đoạn video cũ được phát lại, không phải lỗi camera.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-02"
+      },
+      "relatedCharacterIds": [
+        "bao"
+      ],
+      "relatedEventIds": [
+        "case004-time-5"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-06",
+      "title": "Găng tay dính véc-ni",
+      "type": "Hóa học",
+      "location": "Thùng rác",
+      "description": "Đôi găng tay cotton có mùi véc-ni mới.",
+      "detail": "Loại véc-ni chỉ được dùng tại phòng phục chế.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-03"
+      },
+      "relatedCharacterIds": [
+        "vy"
+      ],
+      "relatedEventIds": [
+        "case004-time-1"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-07",
+      "title": "Chìa khóa tủ số 3",
+      "type": "Vật thể",
+      "location": "Chậu cây",
+      "description": "Một chìa khóa nhỏ được giấu dưới lớp sỏi.",
+      "detail": "Mở tủ chứa khung tranh rỗng trong kho đạo cụ.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-04"
+      },
+      "relatedCharacterIds": [
+        "vy"
+      ],
+      "relatedEventIds": [
+        "case004-time-2"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-08",
+      "title": "Hóa đơn vận chuyển",
+      "type": "Tài liệu",
+      "location": "Văn phòng",
+      "description": "Một kiện hàng được đặt lấy vào sáng hôm sau.",
+      "detail": "Kích thước kiện vừa đúng với bức tranh bị mất.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-05"
+      },
+      "relatedCharacterIds": [
+        "tam"
+      ],
+      "relatedEventIds": [
+        "case004-time-3"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-09",
+      "title": "Ảnh chụp phản chiếu",
+      "type": "Hình ảnh",
+      "location": "Điện thoại khách",
+      "description": "Tấm kính phản chiếu một xe đẩy phủ vải.",
+      "detail": "Người đẩy xe đeo bảng tên của giám tuyển.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-06"
+      },
+      "relatedCharacterIds": [
+        "linh"
+      ],
+      "relatedEventIds": [
+        "case004-time-4"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-10",
+      "title": "Sợi vải nhung đỏ",
+      "type": "Sợi vải",
+      "location": "Cửa kho",
+      "description": "Sợi nhung mắc vào bản lề cửa.",
+      "detail": "Trùng với tấm phủ xe đẩy của triển lãm.",
+      "importance": "bổ trợ",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-07"
+      },
+      "relatedCharacterIds": [
+        "vy"
+      ],
+      "relatedEventIds": [
+        "case004-time-5"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-11",
+      "title": "Bản kiểm kê sửa tay",
+      "type": "Tài liệu",
+      "location": "Kho lưu trữ",
+      "description": "Mã tranh A-17 bị đổi thành A-71.",
+      "detail": "Nét chữ giống ghi chú của giám tuyển Vỹ.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-08"
+      },
+      "relatedCharacterIds": [
+        "vy"
+      ],
+      "relatedEventIds": [
+        "case004-time-1"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-12",
+      "title": "Dấu vân tay trên kính",
+      "type": "Sinh trắc",
+      "location": "Bục trưng bày",
+      "description": "Một dấu tay nằm phía trong hộp kính.",
+      "detail": "Chỉ người mở hộp bằng chìa chuyên dụng mới để lại được.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-09"
+      },
+      "relatedCharacterIds": [
+        "ngoc"
+      ],
+      "relatedEventIds": [
+        "case004-time-2"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-13",
+      "title": "Tin nhắn người mua",
+      "type": "Kỹ thuật số",
+      "location": "Máy tính bảng",
+      "description": "Một tin nhắn hẹn giao 'bản màu lam' lúc 06:00.",
+      "detail": "Cụm từ là mật danh của bức tranh trong hồ sơ phục chế.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-10"
+      },
+      "relatedCharacterIds": [
+        "vy"
+      ],
+      "relatedEventIds": [
+        "case004-time-3"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-14",
+      "title": "Đồng hồ báo động tắt",
+      "type": "Thiết bị",
+      "location": "Phòng giám tuyển",
+      "description": "Báo động khu B bị tắt thủ công.",
+      "detail": "Tài khoản của Vỹ thực hiện thay đổi lúc 20:13.",
+      "importance": "quan trọng",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-11"
+      },
+      "relatedCharacterIds": [
+        "linh"
+      ],
+      "relatedEventIds": [
+        "case004-time-4"
+      ],
+      "isFake": false
+    },
+    {
+      "id": "ev-15",
+      "title": "Bản sao chưa hoàn thiện",
+      "type": "Vật thể",
+      "location": "Phòng phục chế",
+      "description": "Một bản sao thiếu lớp sơn xanh cuối cùng.",
+      "detail": "Kế hoạch là tráo bản sao rồi vận chuyển tranh gốc ra ngoài.",
+      "importance": "then chốt",
+      "hidden": true,
+      "unlockCondition": {
+        "op": "HAS_EVIDENCE",
+        "evidenceId": "ev-12"
+      },
+      "relatedCharacterIds": [
+        "bao"
+      ],
+      "relatedEventIds": [
+        "case004-time-5"
+      ],
+      "isFake": false
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "case004-dialogue-vy",
+      "npcId": "vy",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Tôi đã khai tất cả những gì mình nhớ.",
+      "condition": null
+    },
+    {
+      "id": "case004-dialogue-ngoc",
+      "npcId": "ngoc",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Người cuối cùng kiểm tra bức tranh trước khai mạc.",
+      "condition": null
+    },
+    {
+      "id": "case004-dialogue-tam",
+      "npcId": "tam",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Phụ trách camera và hệ thống báo động.",
+      "condition": null
+    },
+    {
+      "id": "case004-dialogue-linh",
+      "npcId": "linh",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Đang điều tra nguồn gốc thật của bức tranh.",
+      "condition": null
+    },
+    {
+      "id": "case004-dialogue-bao",
+      "npcId": "bao",
+      "question": "Bạn đã ở đâu trong thời điểm xảy ra vụ án?",
+      "answer": "Từng đề nghị mua bức tranh nhưng bị từ chối.",
+      "condition": null
+    },
+    {
+      "id": "vy-confrontation",
+      "npcId": "vy",
+      "question": "Những chứng cứ mới này thay đổi lời khai của bạn thế nào?",
+      "answer": "Tôi cần xem lại lời khai của mình.",
+      "condition": null
+    }
+  ],
+  "objectives": [
+    {
+      "id": "case004-objective-solve",
+      "title": "Xác định hung thủ và chứng minh thủ pháp",
+      "completedCondition": {
+        "op": "FLAG_EQUALS",
+        "key": "accused",
+        "value": "vy"
+      },
+      "reward": {
+        "score": 500
+      }
+    }
+  ],
+  "rules": [
+    {
+      "id": "open-restoration-room",
+      "when": [
+        {
+          "op": "HAS_ALL_EVIDENCE",
+          "evidenceIds": [
+            "ev-02",
+            "ev-06"
+          ]
+        }
+      ],
+      "then": [
+        {
+          "type": "UNLOCK_LOCATION",
+          "locationId": "restoration-room"
+        }
+      ],
+      "once": true,
+      "priority": 0
+    },
+    {
+      "id": "confront-curator",
+      "when": [
+        {
+          "op": "HAS_ALL_EVIDENCE",
+          "evidenceIds": [
+            "ev-05",
+            "ev-11",
+            "ev-14"
+          ]
+        }
+      ],
+      "then": [
+        {
+          "type": "UNLOCK_DIALOGUE",
+          "dialogueId": "vy-confrontation"
+        }
+      ],
+      "once": true,
+      "priority": 0
+    }
+  ],
+  "events": [],
+  "endings": [
+    {
+      "id": "good",
+      "type": "good",
+      "title": "Màu lam chưa kịp khô",
+      "description": "Bạn chứng minh Vỹ dùng quyền truy cập để tráo tranh và che đường vận chuyển bằng đoạn camera lặp.",
+      "priority": 20,
+      "conditions": [
+        {
+          "op": "FLAG_EQUALS",
+          "key": "accused",
+          "value": "vy"
+        },
+        {
+          "op": "HAS_ALL_EVIDENCE",
+          "evidenceIds": [
+            "ev-01",
+            "ev-02",
+            "ev-03"
+          ]
+        }
+      ],
+      "scoreModifier": 500
+    },
+    {
+      "id": "bad",
+      "type": "bad",
+      "title": "Khung tranh trống",
+      "description": "Bức tranh được đưa ra khỏi thành phố trước khi lời buộc tội sai được rút lại.",
+      "priority": 1,
+      "conditions": [],
+      "scoreModifier": 0
+    }
+  ],
   "aiMetadata": {
     "theme": "museum art theft",
     "tone": "cozy mystery",
@@ -12,37 +689,5 @@
       "no supernatural explanation",
       "core solution needs three key evidence items"
     ]
-  },
-  "rules": [
-    {
-      "id": "open-restoration-room",
-      "when": [
-        { "op": "HAS_ALL_EVIDENCE", "evidenceIds": ["ev-02", "ev-06"] }
-      ],
-      "then": [
-        { "type": "UNLOCK_LOCATION", "locationId": "restoration-room" }
-      ],
-      "once": true
-    },
-    {
-      "id": "confront-curator",
-      "when": [
-        { "op": "HAS_ALL_EVIDENCE", "evidenceIds": ["ev-05", "ev-11", "ev-14"] }
-      ],
-      "then": [
-        { "type": "UNLOCK_DIALOGUE", "dialogueId": "vy-confrontation" }
-      ],
-      "once": true
-    }
-  ],
-  "endings": [
-    {
-      "id": "good",
-      "priority": 20,
-      "conditions": [
-        { "op": "FLAG_EQUALS", "key": "accused", "value": "vy" }
-      ]
-    },
-    { "id": "bad", "priority": 1, "conditions": [] }
-  ]
+  }
 }

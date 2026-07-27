@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://caseverse.local/schema/case-package.v2.json",
+  "title": "CaseVerse Case Package v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "code",
+    "version",
+    "status",
+    "title",
+    "description",
+    "difficulty",
+    "estimatedTime",
+    "playerCount",
+    "tags",
+    "author",
+    "theme",
+    "murdererId",
+    "story",
+    "characters",
+    "locations",
+    "timeline",
+    "evidence",
+    "dialogues",
+    "objectives",
+    "rules",
+    "events",
+    "endings",
+    "aiMetadata"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "2.0" },
+    "id": { "type": "string", "minLength": 3 },
+    "code": { "type": "string", "minLength": 2 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "status": { "enum": ["DRAFT", "PUBLISHED", "ARCHIVED"] },
+    "title": { "type": "string", "minLength": 4 },
+    "description": { "type": "string", "minLength": 10 },
+    "difficulty": { "enum": ["EASY", "MEDIUM", "HARD", "EXPERT"] },
+    "estimatedTime": { "type": "integer", "minimum": 20, "maximum": 240 },
+    "playerCount": { "type": "integer", "minimum": 1, "maximum": 4 },
+    "tags": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "author": { "type": "string", "minLength": 2 },
+    "theme": { "type": "string", "minLength": 2 },
+    "murdererId": { "type": "string", "minLength": 1 },
+    "story": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["intro", "background", "crime", "goal"],
+      "properties": {
+        "intro": { "type": "string", "minLength": 20 },
+        "background": { "type": "string", "minLength": 20 },
+        "crime": { "type": "string", "minLength": 10 },
+        "goal": { "type": "string", "minLength": 10 }
+      }
+    },
+    "characters": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "age", "occupation", "personality", "relationship", "secret", "knowledge", "schedule", "portrait", "isMurderer"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "age": { "type": "integer", "minimum": 16, "maximum": 100 },
+          "occupation": { "type": "string" },
+          "personality": { "type": "string" },
+          "relationship": { "type": "string" },
+          "secret": { "type": "string" },
+          "knowledge": { "type": "array", "items": { "type": "string" } },
+          "schedule": { "type": "array" },
+          "portrait": { "type": ["string", "null"] },
+          "isMurderer": { "type": "boolean" }
+        }
+      }
+    },
+    "locations": { "type": "array", "minItems": 2 },
+    "timeline": { "type": "array", "minItems": 4 },
+    "evidence": { "type": "array", "minItems": 15, "maxItems": 20 },
+    "dialogues": { "type": "array" },
+    "objectives": { "type": "array", "minItems": 1 },
+    "rules": { "type": "array" },
+    "events": { "type": "array" },
+    "endings": { "type": "array", "minItems": 2, "maxItems": 4 },
+    "aiMetadata": {
+      "type": "object",
+      "required": ["theme", "tone", "twist", "difficulty", "constraints"],
+      "properties": {
+        "theme": { "type": "string" },
+        "tone": { "type": "string" },
+        "twist": { "type": "string" },
+        "difficulty": { "enum": ["easy", "medium", "hard", "expert"] },
+        "constraints": { "type": "array", "items": { "type": "string" } },
+        "provenance": { "type": "object" }
+      }
+    }
+  }
+}
